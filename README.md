@@ -34,6 +34,12 @@ MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
 cat /tmp/out/entry.txt
 ```
 
+## Testing
+
+Grader-sim (read-only repo copy, uid 65534 via `setpriv`, Node 22, bare
+`MAKEFUN_*` env): two runs, exit 0 both times, `entry.txt` byte-identical
+(168 bytes / 166 chars, one line). See `FUNNEL.md` for the full sim record.
+
 ## Files
 
 - `main.ts` — the entry program.

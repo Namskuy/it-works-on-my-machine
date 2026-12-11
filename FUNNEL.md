@@ -216,3 +216,14 @@ feature.
 - This is a FIRST entry for this campaign (no old entry exists), so no control
   candidate was included; LESSONS.md §12's control rule applies to resubmits,
   not first entries.
+
+## Grader-sim results (2026-12-11, Builder run)
+
+Reproduced the grader locally: read-only repo copy from `git archive HEAD`
+(dirs 0555, files 0444), `/input` read-only, fresh output dir chmod 0777,
+run as uid 65534 via `setpriv`, official Node 22.21.1 (the kit's Node 22
+binary, copied to a world-readable path because `/home/hatch` is 2770 and
+uid 65534 cannot traverse it), bare env with only `MAKEFUN_OUTPUT_DIR` set.
+Two runs: exit 0 both times, `entry.txt` byte-identical (168 bytes, 166
+chars, one line, no trailing newline). Normal run outside the sim also exit 0
+with the same 168 bytes. `main.ts` never chmods the output dir itself.
